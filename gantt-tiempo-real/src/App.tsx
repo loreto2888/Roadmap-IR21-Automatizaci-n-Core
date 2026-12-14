@@ -5,6 +5,7 @@ import {
   CalendarClock,
   CheckCircle2,
   Download,
+  ExternalLink,
   FileSpreadsheet,
   Filter,
   RotateCcw,
@@ -34,6 +35,7 @@ type Task = {
 
 const todayIso = '2026-07-12'
 const storageKey = 'ir21-gantt-live-v5'
+const plannerUrl = 'https://planner.cloud.microsoft/ui/web/premiumplan/82a86926-994a-478f-8570-49acbfef9e48/org/4fbfc2fe-6cb9-478d-a18c-32d477a5c8b0'
 
 function statusFromDates(start: string, end: string): Status {
   if (toDate(end) < toDate(todayIso)) return 'Listo'
@@ -308,7 +310,7 @@ function App() {
   const [phaseFilter, setPhaseFilter] = useState('Todas')
   const [statusFilter, setStatusFilter] = useState('Todos')
   const [query, setQuery] = useState('')
-  const [message, setMessage] = useState('Datos iniciales cargados desde Gantt_IR21_Core_Proyecto_20260624.xlsx')
+  const [message, setMessage] = useState('Datos base cargados desde el Excel. Planner de Teams conectado; actualmente no muestra tareas.')
   const [currentDateTime, setCurrentDateTime] = useState(() => new Date())
   const deferredQuery = useDeferredValue(query)
 
@@ -421,6 +423,10 @@ function App() {
             <span>Fecha y hora</span>
             <strong>{formatLiveDateTime(currentDateTime)}</strong>
           </div>
+          <a className="icon-button" href={plannerUrl} target="_blank" rel="noreferrer" title="Abrir Planner de Teams">
+            <ExternalLink size={18} />
+            <span>Planner</span>
+          </a>
           <label className="icon-button" title="Importar Excel">
             <Upload size={18} />
             <span>Importar</span>
@@ -436,7 +442,7 @@ function App() {
             onClick={() => {
               setTasks(initialTasks)
               setSelectedId(initialTasks[0].id)
-              setMessage('Datos iniciales restaurados desde el Excel del proyecto')
+              setMessage('Datos base restaurados desde el Excel. Planner de Teams conectado; actualmente no muestra tareas.')
             }}
             title="Restaurar datos base"
           >

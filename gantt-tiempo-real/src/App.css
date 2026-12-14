@@ -63,6 +63,7 @@
   font: inherit;
   font-size: 14px;
   font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
   box-shadow: var(--soft-shadow);
 }
