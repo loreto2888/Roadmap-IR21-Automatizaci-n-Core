@@ -1,0 +1,13 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Iniciar Gantt web",
+			"type": "shell",
+			"command": "npm --prefix \".\\gantt-tiempo-real\" run dev -- --host 0.0.0.0",
+			"args": [],
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}
